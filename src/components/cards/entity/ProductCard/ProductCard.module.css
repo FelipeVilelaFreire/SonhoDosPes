@@ -126,6 +126,133 @@
   margin: 0 -4px 18px;
 }
 
+/* ── Localização ─────────────────────────────────────────── */
+
+.locationRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-lg);
+}
+
+.locationIcon {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.locationDisplay {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  flex: 1;
+}
+
+.locationText {
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  color: var(--color-text-soft);
+}
+
+.locationEmpty {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.locationEditBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease), background var(--duration-fast) var(--ease);
+  padding: 0;
+}
+
+.locationRow:hover .locationEditBtn {
+  opacity: 1;
+}
+
+.locationEditBtn:hover {
+  background: var(--color-primary-whisper);
+  color: var(--color-primary-deep);
+}
+
+.locationEditWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  flex: 1;
+}
+
+.locationInput {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 var(--spacing-sm);
+  font-size: 12px;
+  font-family: var(--font-body);
+  font-weight: var(--font-weight-semibold);
+  background: var(--color-surface);
+  border: 1px solid var(--color-primary-soft);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  transition: border-color var(--duration-fast) var(--ease);
+}
+
+.locationInput:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.locationInput:disabled { opacity: 0.6; }
+
+.locationSep {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.locationActionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  background: var(--color-primary-deep);
+  color: var(--color-surface);
+  transition: background var(--duration-fast) var(--ease);
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.locationActionBtn:hover:not(:disabled) { background: #8F7550; }
+.locationActionBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.locationCancelBtn {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-primary-soft);
+}
+
+.locationCancelBtn:hover:not(:disabled) {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+/* ───────────────────────────────────────────────────────── */
+
 .priceBlock {
   background: linear-gradient(135deg, var(--color-primary-whisper), var(--color-surface-warm));
   border-radius: var(--radius-md);
