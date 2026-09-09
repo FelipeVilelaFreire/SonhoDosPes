@@ -203,19 +203,19 @@
             startIdx = 0;
         }
 
-        const headers = rawHeaders.map(h => h.toLowerCase());
+        const headers = rawHeaders.map(normalizeHeaderName);
 
         const sizeColumnIndices = [];
         rawHeaders.forEach((h, idx) => {
             const trimmed = h.trim();
-            if (/^(\d{2,3}|P|M|G|GG|XG|U|UN|PP|QTD)$/i.test(trimmed)) {
+            if (/^(\d{2,3}|P|M|G|GG|XG|U|UN|PP)$/i.test(trimmed)) {
                 sizeColumnIndices.push({ label: trimmed.toUpperCase(), idx });
             }
         });
 
         function col(row, ...names) {
             for (const name of names) {
-                const idx = headers.indexOf(name.toLowerCase());
+                const idx = headers.indexOf(normalizeHeaderName(name));
                 if (idx !== -1 && row[idx]) return row[idx].trim();
             }
             return '';
@@ -269,7 +269,7 @@
                         if (p) parts.push('Prateleira ' + p);
                         return parts.length ? parts.join(' · ') : col(values, 'localizacao', 'local', 'endereco');
                     })(),
-                    preco: parseFloat(String(col(values, 'preco_venda', 'preco', 'preço', 'valor') || '0').replace(',', '.')) || 0,
+                    preco: parseMoney(col(values, 'preco_venda', 'preco', 'preço', 'valor')),
                     cores: [],
                     _search: '',
                 });
@@ -304,6 +304,23 @@
         }
         result.push(current);
         return result;
+    }
+
+    function normalizeHeaderName(value) {
+        return String(value || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .trim();
+    }
+
+    function parseMoney(value) {
+        const normalized = String(value || '')
+            .replace(/[^\d,.-]/g, '')
+            .replace(/\./g, '')
+            .replace(',', '.');
+        const parsed = parseFloat(normalized);
+        return Number.isFinite(parsed) ? parsed : 0;
     }
 
     function parseTamanhos(raw) {
