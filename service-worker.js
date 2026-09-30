@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sonhodospes-app-v17';
+const CACHE_NAME = 'sonhodospes-app-v18';
 const PRECACHE_URLS = [
     './',
     './index.html',

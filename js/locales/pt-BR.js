@@ -6,4 +6,10 @@ window.SDP_LOCALES['pt-BR'] = {
         original: 'Preço original',
         unavailable: '—',
     },
+    stock: {
+        color: 'COR',
+        colorAndSize: 'COR / TAM',
+        quantity: 'QTD',
+        empty: 'Sem estoque',
+    },
 };

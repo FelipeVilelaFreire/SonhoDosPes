@@ -247,6 +247,16 @@
                 tamanhos[label] = Number.isFinite(qty) ? qty : 0;
             });
 
+            // QTD e QTDE representam o total da linha, não um tamanho adicional.
+            // Só os usamos quando a linha não tem estoque em uma grade (incluindo U).
+            if (!Object.values(tamanhos).some(qty => qty !== 0)) {
+                const totalRaw = col(values, 'qtd', 'qtde');
+                if (totalRaw !== '') {
+                    const total = parseInt(totalRaw, 10);
+                    tamanhos.QTD = Number.isFinite(total) ? total : 0;
+                }
+            }
+
             if (!byCode.has(codigo)) {
                 byCode.set(codigo, {
                     codigo,
@@ -1078,11 +1088,8 @@
         const gridWrapper = card.querySelector('.stock-grid-wrapper');
         gridWrapper.innerHTML = '';
 
-        const isPar = !produto.unidade || produto.unidade.toUpperCase() === 'PAR';
-
-        const columns = isPar
-            ? collectAllSizes(produto, true).filter(s => s !== 'QTD')
-            : ['QTD'];
+        const columns = collectAllSizes(produto, true);
+        const isUnitary = columns.length === 1 && ['QTD', 'U', 'UN'].includes(columns[0]);
 
         const cores = (produto.cores || []).filter(c =>
             columns.some(s => {
@@ -1092,7 +1099,10 @@
         );
 
         if (!cores.length || !columns.length) {
-            gridWrapper.innerHTML = '<p class="grid-empty">Sem estoque</p>';
+            const empty = document.createElement('p');
+            empty.className = 'grid-empty';
+            empty.textContent = strings.stock.empty;
+            gridWrapper.appendChild(empty);
         } else {
             const table = document.createElement('table');
             table.className = 'stock-grid';
@@ -1101,11 +1111,11 @@
             const headRow = document.createElement('tr');
             const corner = document.createElement('th');
             corner.className = 'stock-corner';
-            corner.textContent = isPar ? 'COR / TAM' : 'COR';
+            corner.textContent = isUnitary ? strings.stock.color : strings.stock.colorAndSize;
             headRow.appendChild(corner);
             columns.forEach(s => {
                 const th = document.createElement('th');
-                th.textContent = s;
+                th.textContent = isUnitary ? strings.stock.quantity : s;
                 headRow.appendChild(th);
             });
             thead.appendChild(headRow);
