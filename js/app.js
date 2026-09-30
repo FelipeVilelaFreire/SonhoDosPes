@@ -14,6 +14,7 @@
     const PIN_VERIFY_ENDPOINT = '/api/verify-pin';
     const CONFIG_URL = '/config.json';
     const APP_TOKEN = 'sdp-4K9mX2rP7nQ1wL5j';
+    const strings = window.SDP_LOCALES?.[document.documentElement.lang] || window.SDP_LOCALES?.['pt-BR'];
 
     const el = {
         statusIndicator: document.getElementById('statusIndicator'),
@@ -269,7 +270,10 @@
                         if (p) parts.push('Prateleira ' + p);
                         return parts.length ? parts.join(' · ') : col(values, 'localizacao', 'local', 'endereco');
                     })(),
-                    preco: parseMoney(col(values, 'preco_venda', 'preco', 'preço', 'valor')),
+                    precoLoja: parseMoney(col(values, 'preco_loja')),
+                    precoSite: parseMoney(col(values, 'preco_site')),
+                    precoOriginal: parseMoney(col(values, 'preço', 'preco', 'preco_venda', 'valor')),
+                    preco: parseMoney(col(values, 'preco_loja', 'preco_site', 'preço', 'preco', 'preco_venda', 'valor')),
                     cores: [],
                     _search: '',
                 });
@@ -315,10 +319,9 @@
     }
 
     function parseMoney(value) {
-        const normalized = String(value || '')
-            .replace(/[^\d,.-]/g, '')
-            .replace(/\./g, '')
-            .replace(',', '.');
+        let normalized = String(value || '').replace(/[^\d,.-]/g, '');
+        if (normalized.includes(',')) normalized = normalized.replace(/\./g, '').replace(',', '.');
+        else if ((normalized.match(/\./g) || []).length > 1) normalized = normalized.replace(/\./g, '');
         const parsed = parseFloat(normalized);
         return Number.isFinite(parsed) ? parsed : 0;
     }
@@ -1055,7 +1058,16 @@
             if (e.key === 'Escape') cancelEdit();
         });
 
-        card.querySelector('.price-value').textContent = formatPrice(produto.preco);
+        const prices = [
+            ['loja', produto.precoLoja],
+            ['site', produto.precoSite],
+            ['original', produto.precoOriginal ?? produto.preco],
+        ];
+        for (const [kind, value] of prices) {
+            const row = card.querySelector(`.price-row-${kind}`);
+            row.querySelector('.price-label').textContent = strings.prices[kind];
+            row.querySelector('.price-value').textContent = value > 0 ? formatPrice(value) : strings.prices.unavailable;
+        }
 
         const fornecedorEl = card.querySelector('.product-fornecedor');
         if (produto.fabricante) {

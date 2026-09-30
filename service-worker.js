@@ -1,9 +1,10 @@
-const CACHE_NAME = 'sonhodospes-app-v16';
+const CACHE_NAME = 'sonhodospes-app-v17';
 const PRECACHE_URLS = [
     './',
     './index.html',
     './css/styles.css',
     './js/app.js',
+    './js/locales/pt-BR.js',
     // './roleta.html',
     // './css/roleta.css',
     // './js/roleta.js',

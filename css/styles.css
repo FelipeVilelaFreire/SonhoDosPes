@@ -63,6 +63,7 @@ TABLE OF CONTENTS:
     --radius-md: 12px;
     --radius-lg: 20px;
     --radius-xl: 28px;
+    --space-sm: 8px;
 
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -1177,10 +1178,25 @@ svg {
     background: linear-gradient(135deg, var(--color-primary-whisper), var(--color-surface-warm));
     border-radius: var(--radius-md);
     padding: 18px 20px;
+    display: grid;
+    gap: var(--space-sm);
+    border: 1px solid var(--color-primary-soft);
+}
+
+.price-row {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    border: 1px solid var(--color-primary-soft);
+    gap: var(--space-sm);
+}
+
+.price-row + .price-row {
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--color-primary-soft);
+}
+
+.price-row:not(.price-row-loja) .price-value {
+    font-size: 24px;
 }
 
 .is-esgotado .product-price-block {
