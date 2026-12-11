@@ -67,7 +67,7 @@ The application is built to be **offline-first**, allowing seamless operations i
 ## Directory Structure
 
 ```
-SonhoodosPés/
+SonhoDosPes/
 ├── api/                   # Vercel Serverless Node.js backend functions
 │   ├── produtos.js        # GET: Pulls Sheets data and parses into CSV
 │   ├── locations.js       # PATCH: Updates corridor/closet/shelf location in Sheets

@@ -67,7 +67,7 @@ O aplicativo é desenvolvido com foco em funcionamento **offline-first**, garant
 ## Estrutura de Diretórios
 
 ```
-SonhoodosPés/
+SonhoDosPes/
 ├── api/                   # Funções backend Node.js (Vercel Serverless)
 │   ├── produtos.js        # GET: Lê a planilha do Google e formata em CSV
 │   ├── locations.js       # PATCH: Atualiza corredor/armário/prateleira na tabela
